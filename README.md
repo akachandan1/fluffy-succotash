@@ -58,6 +58,36 @@ SIMULATION_PROMPTS_PER_SCAN=20
 
 ## 💻 Usage
 
+### Option 0: Web UI (Recommended)
+
+The easiest way to use the AEO App is through the web interface.
+
+**Start Backend:**
+```bash
+# From project root
+python -m src.main
+# Backend runs at http://localhost:8000
+```
+
+**Start Frontend:**
+```bash
+# In a new terminal
+cd frontend
+npm install
+npm run dev
+# Frontend runs at http://localhost:3000
+```
+
+**Or use Docker:**
+```bash
+# Start both backend and frontend
+docker-compose up
+# Frontend: http://localhost:3000
+# Backend: http://localhost:8000
+```
+
+Then open http://localhost:3000 in your browser.
+
 ### Option 1: CLI (Fastest)
 
 ```bash
