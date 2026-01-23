@@ -129,6 +129,85 @@ export const aeoAPI = {
     return response.data;
   },
 
+  // Advanced features
+  async advancedScan(
+    brandInput: BrandInput,
+    scanDepth: string = 'standard',
+    enableRealTimeAPI: boolean = false
+  ): Promise<any> {
+    const response = await api.post('/advanced-scan', brandInput, {
+      params: { scan_depth: scanDepth, enable_real_time_api: enableRealTimeAPI },
+    });
+    return response.data;
+  },
+
+  async quickAdvancedScan(brandInput: BrandInput): Promise<any> {
+    const response = await api.post('/advanced-scan/quick', brandInput);
+    return response.data;
+  },
+
+  async analyzeCitations(brandInput: BrandInput): Promise<any> {
+    const response = await api.post('/citations/analyze', brandInput);
+    return response.data;
+  },
+
+  async discoverQuestions(brandInput: BrandInput, depth: string = 'standard'): Promise<any> {
+    const response = await api.post('/questions/discover', brandInput, {
+      params: { depth },
+    });
+    return response.data;
+  },
+
+  async getTrendingQuestions(category: string, limit: number = 20): Promise<any> {
+    const response = await api.get('/questions/trending', {
+      params: { category, limit },
+    });
+    return response.data;
+  },
+
+  async auditSchema(brandInput: BrandInput): Promise<any> {
+    const response = await api.post('/schema/audit', brandInput);
+    return response.data;
+  },
+
+  async generateSchema(schemaType: string, brandName: string, websiteUrl: string): Promise<any> {
+    const response = await api.get(`/schema/generate/${schemaType}`, {
+      params: { brand_name: brandName, website_url: websiteUrl },
+    });
+    return response.data;
+  },
+
+  async testRealtimeAPIs(
+    prompts: string[],
+    brandName: string,
+    maxBudget: number = 0.5
+  ): Promise<any> {
+    const response = await api.post('/realtime/test', prompts, {
+      params: { brand_name: brandName, max_budget_usd: maxBudget },
+    });
+    return response.data;
+  },
+
+  async analyzeEEAT(brandInput: BrandInput): Promise<any> {
+    const response = await api.post('/eeat/analyze', brandInput);
+    return response.data;
+  },
+
+  async auditKnowledgeBases(brandInput: BrandInput): Promise<any> {
+    const response = await api.post('/knowledge-base/audit', brandInput);
+    return response.data;
+  },
+
+  async getDistributionStrategy(brandInput: BrandInput): Promise<any> {
+    const response = await api.post('/distribution/strategy', brandInput);
+    return response.data;
+  },
+
+  async getFeatures(): Promise<any> {
+    const response = await api.get('/features');
+    return response.data;
+  },
+
   // Health check
   async healthCheck(): Promise<any> {
     const response = await api.get('/health');

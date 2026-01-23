@@ -8,14 +8,27 @@ When someone asks ChatGPT, Perplexity, or Google AI about products in your categ
 
 ## 🎯 What This Does
 
-AEO App analyzes your brand's visibility in AI search engines (ChatGPT, Perplexity, Claude, Google AI Overviews) and:
+### Core Features
+1. **AI Visibility Scanner** - Test brand visibility across AI engines
+2. **AEO Gap Analyzer** - Identify why you're invisible
+3. **Content Generator** - Create AI-optimized content
+4. **Product Optimizer** - Optimize SKUs for recommendations
+5. **Monitoring Dashboard** - Track visibility over time
+6. **Competitive Intelligence** - Analyze competitors
 
-1. **Scans** your visibility across AI engines
-2. **Identifies** why you're invisible
-3. **Generates** AI-optimized content
-4. **Optimizes** products for AI recommendations
-5. **Monitors** visibility over time
-6. **Analyzes** competitors winning AI search
+### 🚀 Advanced Features (NEW!)
+7. **Citation Tracking** - Track when AI cites your URLs as sources ⭐
+8. **Real-time API Testing** - Test actual ChatGPT/Claude APIs (not simulations) ⭐
+9. **Question Discovery** - Find questions from Reddit, Quora, PAA ⭐
+10. **Schema Audit** - Audit & generate structured data markup ⭐
+11. **Entity Graph** - Map brand associations in AI responses
+12. **Semantic Quality** - Analyze mention quality (not just quantity)
+13. **Knowledge Base Audit** - Check Wikipedia, Wikidata presence
+14. **Intent Clustering** - Optimize by search intent type
+15. **E-E-A-T Analysis** - Analyze Google quality signals
+16. **Distribution Strategy** - Optimize content distribution
+
+**[📖 Complete Advanced Features Documentation →](./ADVANCED_FEATURES.md)**
 
 ---
 

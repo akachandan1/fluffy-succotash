@@ -130,3 +130,216 @@ class ScanResult(BaseModel):
     product_optimizations: List[ProductOptimization]
     competitor_analysis: List[CompetitorAnalysis]
     timestamp: datetime = Field(default_factory=datetime.utcnow)
+
+
+# ============================================================================
+# ADVANCED FEATURES - Next-Level AEO
+# ============================================================================
+
+
+class CitationSource(BaseModel):
+    """Citation information from AI response."""
+    url: str
+    position: int = Field(..., description="Citation number (1=first)")
+    context: str = Field(..., description="Context where citation appears")
+    is_primary: bool = Field(default=False, description="Primary vs secondary source")
+    sentiment: Literal["authoritative", "neutral", "skeptical"] = "neutral"
+    page_title: Optional[str] = None
+
+
+class CitationAnalysis(BaseModel):
+    """Citation tracking results."""
+    brand_name: str
+    total_citations: int
+    cited_urls: List[CitationSource]
+    uncited_pages: List[str] = Field(default_factory=list)
+    citation_quality_score: float = Field(..., ge=0, le=100)
+    competitor_comparison: Dict[str, int] = Field(default_factory=dict)
+    recommendations: List[str] = Field(default_factory=list)
+    timestamp: datetime = Field(default_factory=datetime.utcnow)
+
+
+class DiscoveredQuestion(BaseModel):
+    """Question discovered from various sources."""
+    question: str
+    source: Literal["reddit", "quora", "paa", "forum", "trending", "search_console"]
+    frequency: int = Field(default=1, description="How often asked")
+    trend_direction: Literal["rising", "stable", "declining"] = "stable"
+    answered_by_competitors: bool = False
+    search_volume: Optional[int] = None
+    intent: Literal["informational", "commercial", "transactional", "navigational"] = "informational"
+    difficulty: Literal["easy", "medium", "hard"] = "medium"
+    opportunity_score: float = Field(..., ge=0, le=100)
+
+
+class QuestionCluster(BaseModel):
+    """Grouped questions by theme."""
+    theme: str
+    questions: List[DiscoveredQuestion]
+    total_volume: int
+    priority: Literal["high", "medium", "low"]
+
+
+class QuestionDiscoveryReport(BaseModel):
+    """Complete question discovery results."""
+    brand_name: str
+    total_questions_found: int
+    trending_questions: List[DiscoveredQuestion]
+    unanswered_questions: List[DiscoveredQuestion]
+    question_clusters: List[QuestionCluster]
+    competitor_coverage_gap: float = Field(..., description="% of questions competitors don't answer")
+    timestamp: datetime = Field(default_factory=datetime.utcnow)
+
+
+class SchemaMarkup(BaseModel):
+    """Schema.org markup found on page."""
+    schema_type: str
+    is_valid: bool
+    errors: List[str] = Field(default_factory=list)
+    completeness: float = Field(..., ge=0, le=100)
+    json_ld: Optional[Dict] = None
+
+
+class SchemaAuditResult(BaseModel):
+    """Schema audit for a website."""
+    url: str
+    found_schemas: List[SchemaMarkup]
+    missing_schemas: List[str]
+    rich_snippet_opportunities: List[str]
+    overall_score: float = Field(..., ge=0, le=100)
+    generated_schemas: Dict[str, Dict] = Field(default_factory=dict)
+    recommendations: List[str] = Field(default_factory=list)
+
+
+class EntityRelationship(BaseModel):
+    """Entity graph relationship."""
+    entity: str
+    relationship_type: Literal["category", "use_case", "competitor", "related_product", "mentioned_with"]
+    strength: float = Field(..., ge=0, le=1, description="Relationship strength")
+    co_occurrence_count: int = Field(default=0)
+
+
+class EntityGraph(BaseModel):
+    """Entity graph for brand."""
+    brand_name: str
+    relationships: List[EntityRelationship]
+    key_associations: List[str]
+    positioning_insights: List[str]
+    timestamp: datetime = Field(default_factory=datetime.utcnow)
+
+
+class SemanticQuality(BaseModel):
+    """Semantic quality of AI response."""
+    prompt: str
+    response_text: str
+    brand_position: int = Field(..., description="Position in response (1=first)")
+    context_quality: Literal["recommended", "positive", "neutral", "negative", "just_listed"] = "neutral"
+    answer_completeness: float = Field(..., ge=0, le=100)
+    sentiment_score: float = Field(..., ge=-1, le=1)
+    key_phrases: List[str] = Field(default_factory=list)
+    quality_score: float = Field(..., ge=0, le=100)
+
+
+class KnowledgeBaseSource(BaseModel):
+    """Knowledge base presence."""
+    source: Literal["wikipedia", "wikidata", "google_knowledge_panel", "crunchbase", "linkedin", "dbpedia"]
+    present: bool
+    url: Optional[str] = None
+    completeness: float = Field(..., ge=0, le=100)
+    last_updated: Optional[datetime] = None
+    issues: List[str] = Field(default_factory=list)
+
+
+class KnowledgeBaseAudit(BaseModel):
+    """Knowledge base presence audit."""
+    brand_name: str
+    sources: List[KnowledgeBaseSource]
+    coverage_score: float = Field(..., ge=0, le=100)
+    missing_sources: List[str]
+    recommendations: List[str]
+
+
+class IntentCluster(BaseModel):
+    """Search intent cluster."""
+    intent_type: Literal["informational", "commercial", "transactional", "navigational"]
+    prompts: List[str]
+    avg_visibility: float
+    optimization_priority: Literal["high", "medium", "low"]
+
+
+class EEATSignal(BaseModel):
+    """E-E-A-T signal analysis."""
+    signal_type: Literal["experience", "expertise", "authoritativeness", "trustworthiness"]
+    present: bool
+    strength: float = Field(..., ge=0, le=100)
+    evidence: List[str] = Field(default_factory=list)
+    improvements: List[str] = Field(default_factory=list)
+
+
+class EEATAnalysis(BaseModel):
+    """Complete E-E-A-T analysis."""
+    brand_name: str
+    signals: List[EEATSignal]
+    overall_score: float = Field(..., ge=0, le=100)
+    strengths: List[str]
+    weaknesses: List[str]
+    action_items: List[str]
+
+
+class DistributionChannel(BaseModel):
+    """Content distribution channel."""
+    platform: str
+    ai_index_rate: float = Field(..., ge=0, le=100, description="% of content indexed by AI")
+    authority_score: float = Field(..., ge=0, le=100)
+    recommended: bool
+    best_content_types: List[str]
+    estimated_reach: Optional[int] = None
+
+
+class DistributionStrategy(BaseModel):
+    """Content distribution recommendations."""
+    brand_name: str
+    high_priority_channels: List[DistributionChannel]
+    website_strategy: Dict[str, str] = Field(default_factory=dict)
+    syndication_opportunities: List[str]
+    implementation_steps: List[str]
+
+
+class RealTimeAPITest(BaseModel):
+    """Real-time AI API test result."""
+    ai_engine: AIEngine
+    model: str
+    prompt: str
+    response: str
+    brand_mentioned: bool
+    citations: List[CitationSource] = Field(default_factory=list)
+    latency_ms: float
+    tokens_used: int
+    cost_usd: float
+    timestamp: datetime = Field(default_factory=datetime.utcnow)
+
+
+class AdvancedScanResult(BaseModel):
+    """Complete advanced scan with all next-level features."""
+    brand_name: str
+
+    # Core features
+    visibility_score: VisibilityScore
+    gap_report: AEOGapReport
+    generated_content: List[GeneratedContent]
+    product_optimizations: List[ProductOptimization]
+    competitor_analysis: List[CompetitorAnalysis]
+
+    # Advanced features
+    citation_analysis: Optional[CitationAnalysis] = None
+    question_discovery: Optional[QuestionDiscoveryReport] = None
+    schema_audit: Optional[SchemaAuditResult] = None
+    entity_graph: Optional[EntityGraph] = None
+    semantic_quality: List[SemanticQuality] = Field(default_factory=list)
+    knowledge_base_audit: Optional[KnowledgeBaseAudit] = None
+    intent_clusters: List[IntentCluster] = Field(default_factory=list)
+    eeat_analysis: Optional[EEATAnalysis] = None
+    distribution_strategy: Optional[DistributionStrategy] = None
+    real_time_tests: List[RealTimeAPITest] = Field(default_factory=list)
+
+    timestamp: datetime = Field(default_factory=datetime.utcnow)
