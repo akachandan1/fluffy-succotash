@@ -3,6 +3,7 @@ import Layout from './components/Layout';
 import Dashboard from './pages/Dashboard';
 import Scanner from './pages/Scanner';
 import Results from './pages/Results';
+import AdvancedResults from './pages/AdvancedResults';
 import Monitoring from './pages/Monitoring';
 import './index.css';
 
@@ -15,6 +16,7 @@ function App() {
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/scanner" element={<Scanner />} />
           <Route path="/results/:brandName" element={<Results />} />
+          <Route path="/advanced-results/:brandName" element={<AdvancedResults />} />
           <Route path="/monitoring/:brandName" element={<Monitoring />} />
         </Routes>
       </Layout>
